@@ -52,7 +52,7 @@ Inline assembly does not port unchanged. On the QRVM:
 - a word is 64 bytes, and the free-memory pointer is at `0x80`;
 - array and `bytes` data starts 64 bytes after the length;
 - an `address` fills a whole word, and a `bytes32` sits in its upper half;
-- a storage key is the low 256 bits of the slot.
+- a storage key is all 512 bits of the slot (`bytes64`), so two slots that differ only above bit 255 are distinct.
 
 ## Development
 
