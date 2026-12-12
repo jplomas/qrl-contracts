@@ -3,13 +3,13 @@
 
 pragma hyperion >=0.0;
 
-import {IZRC165} from "../../utils/introspection/IZRC165.hyp";
+import {IERC165} from "../../utils/introspection/IERC165.hyp";
 
 /**
  * @dev Interface that must be implemented by smart contracts in order to receive
  * SQRC-TB1 token transfers.
  */
-interface ISQRCTB1Receiver is IZRC165 {
+interface ISQRCTB1Receiver is IERC165 {
     /**
      * @dev Handles the receipt of a single SQRC-TB1 token type. This function is
      * called at the end of a `safeTransferFrom` after the balance has been updated.

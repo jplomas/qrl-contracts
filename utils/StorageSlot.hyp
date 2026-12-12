@@ -13,13 +13,14 @@ pragma hyperion >=0.0;
  *
  * The functions in this library return Slot structs that contain a `value` member that can be used to read or write.
  *
- * Example usage to set the implementation slot of ZRC-1967, the QRL counterpart of EIP-1967:
+ * Example usage to set an implementation slot in the manner of EIP-1967. The slot is the Keccak-512 counterpart of
+ * that EIP's, not the same value:
  * ```hyperion
- * contract ZRC1967 {
+ * contract ERC1967 {
  *     // Define the slot. Alternatively, use the SlotDerivation library to derive the slot.
  *     // A storage slot is a 64-byte word, and the chain keys storage by all 512 bits of it.
  *     bytes64 internal constant _IMPLEMENTATION_SLOT =
- *         bytes64(uint512(keccak512("zrc1967.proxy.implementation")) - 1);
+ *         bytes64(uint512(keccak512("eip1967.proxy.implementation")) - 1);
  *
  *     function _getImplementation() internal view returns (address) {
  *         return StorageSlot.getAddressSlot(_IMPLEMENTATION_SLOT).value;

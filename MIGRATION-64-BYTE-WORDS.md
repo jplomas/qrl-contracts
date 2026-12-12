@@ -20,7 +20,7 @@ A storage key is 512 bits wide and the chain keys storage by all of them: two sl
 
 Derived slots match the layout of the Hyperion 0.4.0 compiler for mappings and dynamic arrays: `keccak512(h(k) . p)` and `keccak512(p)`, with keys and slot numbers hashed as 64-byte words and all 64 bytes of the hash used as the slot. The same holds for the `p` of a nested mapping or array.
 
-`SlotDerivation.zrc7201Slot(namespace)` is `keccak512(abi.encode(uint512(keccak512(bytes(namespace))) - 1)) & ~bytes64(uint512(0xff))`.
+`SlotDerivation.erc7201Slot(namespace)` is `keccak512(abi.encode(uint512(keccak512(bytes(namespace))) - 1)) & ~bytes64(uint512(0xff))`.
 
 `SlotDerivation.offset(slot, pos)` moves by whole slots. For an array of 32-byte elements, slot `pos` holds elements `2 * pos` and `2 * pos + 1`.
 
@@ -45,6 +45,22 @@ The library needs Hyperion 0.4.0 or later, the compiler line of go-qrl v0.4.0 (Q
 A contract deployed from an earlier build of this library keeps working at its address but speaks the old selectors and topics; it is not upgraded by recompiling its callers. Redeploy it from a 0.4.0 build.
 
 The library's sources changed in `Panic` (the selector), `SlotDerivation`, `StorageSlot` and the slot helpers in `Arrays`. The token contracts and interfaces are unchanged in source; their compiled selectors, topics, interface IDs and storage layout all change with the compiler.
+
+## Ethereum standards keep their names
+
+Standards that have no SQRC identifier are named as the Hyperion documentation names them, by their ERC or EIP number. The `ZRC` prefix used before is gone:
+
+| Before | Now |
+|---|---|
+| `utils/introspection/ZRC165.hyp`, `ZRC165` | `utils/introspection/ERC165.hyp`, `ERC165` |
+| `utils/introspection/IZRC165.hyp`, `interfaces/IZRC165.hyp`, `IZRC165` | `utils/introspection/IERC165.hyp`, `interfaces/IERC165.hyp`, `IERC165` |
+| `interfaces/IZRC4906.hyp`, `IZRC4906` | `interfaces/IERC4906.hyp`, `IERC4906` |
+| `interfaces/draft-IZRC6093.hyp` | `interfaces/draft-IERC6093.hyp` |
+| `SlotDerivation.zrc7201Slot` | `SlotDerivation.erc7201Slot` |
+
+Only names and import paths change. The token standards keep their SQRC names (`SQRCTF1`, `SQRCTN1`, `SQRCTB1`).
+
+The name says which standard a contract follows, not that its values equal Ethereum's: interface identifiers and the ERC-7201 slot of a namespace are computed with Keccak-512 here and differ from the ones the same source has on Ethereum.
 
 ## Tests
 

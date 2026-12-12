@@ -3,7 +3,7 @@
 pragma hyperion >=0.0;
 
 import {ISQRCTB1} from "../../token/SQRCTB1/ISQRCTB1.hyp";
-import {ISQRCTB1Errors} from "../../interfaces/draft-IZRC6093.hyp";
+import {ISQRCTB1Errors} from "../../interfaces/draft-IERC6093.hyp";
 import {AcceptingReceiver, AllocatingMultiToken, MultiToken, RejectingReceiver, Rejected, SilentReceiver, NOTE} from "./TokenMocks.hyp";
 
 contract MultiTokenTest is AcceptingReceiver {

@@ -23,11 +23,11 @@ pragma hyperion >=0.0;
  *     string private constant _NAMESPACE = "<namespace>"; // eg. example.main
  *
  *     function setValueInNamespace(uint256 key, address newValue) internal {
- *         _NAMESPACE.zrc7201Slot().deriveMapping(key).getAddressSlot().value = newValue;
+ *         _NAMESPACE.erc7201Slot().deriveMapping(key).getAddressSlot().value = newValue;
  *     }
  *
  *     function getValueInNamespace(uint256 key) internal view returns (address) {
- *         return _NAMESPACE.zrc7201Slot().deriveMapping(key).getAddressSlot().value;
+ *         return _NAMESPACE.erc7201Slot().deriveMapping(key).getAddressSlot().value;
  *     }
  * }
  * ```
@@ -43,13 +43,13 @@ pragma hyperion >=0.0;
  */
 library SlotDerivation {
     /**
-     * @dev Derive a ZRC-7201 slot from a string (namespace). ZRC-7201 is the QRL counterpart of
-     * https://eips.ethereum.org/EIPS/eip-7201[EIP-7201], with Keccak-512 and 64-byte words in place of Keccak-256
-     * and 32-byte ones:
+     * @dev Derive an ERC-7201 slot from a string (namespace). This is the formula of
+     * https://eips.ethereum.org/EIPS/eip-7201[EIP-7201] with Keccak-512 and 64-byte words in place of Keccak-256
+     * and 32-byte ones, so the slot of a namespace differs from the one it has on Ethereum:
      *
      * `keccak512(abi.encode(uint512(keccak512(bytes(namespace))) - 1)) & ~bytes64(uint512(0xff))`
      */
-    function zrc7201Slot(string memory namespace) internal pure returns (bytes64 slot) {
+    function erc7201Slot(string memory namespace) internal pure returns (bytes64 slot) {
         assembly ("memory-safe") {
             mstore(0x00, sub(keccak512(add(namespace, 0x40), mload(namespace)), 1))
             slot := and(keccak512(0x00, 0x40), not(0xff))

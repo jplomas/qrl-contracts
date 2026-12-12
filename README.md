@@ -12,7 +12,7 @@ A library of Hyperion smart contracts for the QRL: token standards and the utili
 | `interfaces` | Standard interfaces and the custom errors the tokens revert with |
 | `utils` | `Strings`, `Arrays`, `StorageSlot`, `SlotDerivation`, `Panic`, `Counters`, `Comparators`, `Context` |
 | `utils/math` | `Math`, `SignedMath`, `SafeCast` |
-| `utils/introspection` | `ZRC165` interface detection |
+| `utils/introspection` | `ERC165` interface detection |
 
 ## Requirements
 

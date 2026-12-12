@@ -273,20 +273,20 @@ contract SlotsTest {
         // A Keccak-512 hash cut to 256 bits would leave the upper half zero.
         require(uint512(_slotOf(1).deriveArray()) >> 256 != 0);
         require(uint512(_slotOf(1).deriveMapping(uint256(1))) >> 256 != 0);
-        require(uint512(string("example.main").zrc7201Slot()) >> 256 != 0);
+        require(uint512(string("example.main").erc7201Slot()) >> 256 != 0);
     }
 
     function testNamespaceSlotFollowsFormula() external pure {
         string memory namespace = "example.main";
         bytes64 expected = keccak512(abi.encode(uint512(keccak512(bytes(namespace))) - 1)) & ~bytes64(uint512(0xff));
-        require(namespace.zrc7201Slot() == expected);
-        require(uint512(namespace.zrc7201Slot()) & 0xff == 0);
-        require(string("example.other").zrc7201Slot() != namespace.zrc7201Slot());
-        require(string("").zrc7201Slot() != namespace.zrc7201Slot());
+        require(namespace.erc7201Slot() == expected);
+        require(uint512(namespace.erc7201Slot()) & 0xff == 0);
+        require(string("example.other").erc7201Slot() != namespace.erc7201Slot());
+        require(string("").erc7201Slot() != namespace.erc7201Slot());
     }
 
     function testNamespacedMappingRoundTrips() external {
-        bytes64 base = string("example.main").zrc7201Slot();
+        bytes64 base = string("example.main").erc7201Slot();
         base.deriveMapping(uint256(1)).getAddressSlot().value = ALICE;
         base.deriveMapping(uint256(2)).getAddressSlot().value = BOB;
         require(base.deriveMapping(uint256(1)).getAddressSlot().value == ALICE);
